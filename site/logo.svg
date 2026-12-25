@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="b" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#5B16B8"/><stop offset=".55" stop-color="#260758"/><stop offset="1" stop-color="#0C0220"/></radialGradient>
+<linearGradient id="z" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#E3C6FF"/><stop offset="1" stop-color="#A24BFF"/></linearGradient>
+<filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="512" height="512" fill="url(#b)"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#A24BFF" stroke-width="10" filter="url(#s)"><path d="M388 118l34 26-12 30 40 34M152 380l-44-18 6-34-46-22M150 118l-42 30 14 26-44 36M330 330l42 22-8 36 48 26"/></g>
+<g stroke="#E9D2FF" stroke-width="4"><path d="M388 118l34 26-12 30 40 34M152 380l-44-18 6-34-46-22M150 118l-42 30 14 26-44 36M330 330l42 22-8 36 48 26"/></g>
+</g>
+<path id="p" d="M136 92H398L290 226H392L150 432L222 290H120L228 156H108Z" fill="#B45CFF" stroke="#B45CFF" stroke-width="26" stroke-linejoin="round" filter="url(#g)"/>
+<path d="M136 92H398L290 226H392L150 432L222 290H120L228 156H108Z" fill="url(#z)" stroke="#FFF" stroke-width="5" stroke-linejoin="round"/>
+</svg>

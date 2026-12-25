@@ -1,0 +1,37 @@
+# Every update: build the APK from the web app, test it on an emulator, then publish the website and APK together.
+# If the build or the test fails, the live website and APK stay as they were.
+name: Update app
+on: { push: { branches: [main] } }
+permissions: { contents: read }
+concurrency: { group: app, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env: { KEYSTORE: "${{ secrets.KEYSTORE }}", KEYPASS: "${{ secrets.KEYPASS }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash android/build.sh release && bash android/build.sh debug
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: android/zipdat-release.apk }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q --break-system-packages websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 35, target: google_apis, arch: x86_64, profile: pixel_6, working-directory: android, script: python3 -u check.py }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: check, path: "android/screen.png\nandroid/logcat.txt\nandroid/tone.mp4" }
+      - run: cp android/zipdat-release.apk site/zipdat.apk
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+  publish:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4
